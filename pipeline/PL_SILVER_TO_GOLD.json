@@ -173,7 +173,7 @@
 									{
 										"type": "Query",
 										"text": {
-											"value": "UPDATE ctrl.audit_log \nSET status='SUCCESS', \nend_time = SYSUTCDATETIME(), \nrecords_written='@{activity('Silver to Gold').output.runOutput}'\n WHERE table_id =@{item().table_id} AND adf_run_id='@{pipeline().parameters.adf_run_id}'",
+											"value": "UPDATE ctrl.audit_log \nSET status='SUCCESS', \nend_time = SYSUTCDATETIME(), \nrecords_written='@{activity('Silver To Gold').output.runOutput}'\n WHERE table_id =@{item().table_id} AND adf_run_id='@{pipeline().parameters.adf_run_id}'",
 											"type": "Expression"
 										}
 									}
