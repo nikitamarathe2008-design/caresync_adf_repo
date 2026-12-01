@@ -30,12 +30,94 @@
 					},
 					"firstRowOnly": false
 				}
+			},
+			{
+				"name": "Prepare Email Body Header",
+				"type": "SetVariable",
+				"dependsOn": [],
+				"policy": {
+					"secureOutput": false,
+					"secureInput": false
+				},
+				"userProperties": [],
+				"typeProperties": {
+					"variableName": "body header",
+					"value": "Ingestion and Transformation for caresync project has been completed and below is the status"
+				}
+			},
+			{
+				"name": "Prepare Email Body Footer",
+				"type": "SetVariable",
+				"dependsOn": [],
+				"policy": {
+					"secureOutput": false,
+					"secureInput": false
+				},
+				"userProperties": [],
+				"typeProperties": {
+					"variableName": "body header",
+					"value": "For any support, please reach out to the abc@gmail.com"
+				}
+			},
+			{
+				"name": "Create Email Subject",
+				"type": "SetVariable",
+				"dependsOn": [],
+				"policy": {
+					"secureOutput": false,
+					"secureInput": false
+				},
+				"userProperties": [],
+				"typeProperties": {
+					"variableName": "email_subjcet",
+					"value": {
+						"value": "@{pipeline().globalParameters.env} | SUCCESS | CARESYNC MASTER RUN",
+						"type": "Expression"
+					}
+				}
+			},
+			{
+				"name": "Status Count",
+				"type": "Lookup",
+				"dependsOn": [],
+				"policy": {
+					"timeout": "0.12:00:00",
+					"retry": 0,
+					"retryIntervalInSeconds": 30,
+					"secureOutput": false,
+					"secureInput": false
+				},
+				"userProperties": [],
+				"typeProperties": {
+					"source": {
+						"type": "AzureSqlSource",
+						"sqlReaderQuery": {
+							"value": "Select count(*) as count From ctrl.audit_log Where Status  != 'SUCCESS'\nand adf_run_id =  @{pipeline().parameters.adf_run_id}",
+							"type": "Expression"
+						},
+						"queryTimeout": "02:00:00",
+						"partitionOption": "None"
+					},
+					"dataset": {
+						"referenceName": "AzureSqlTable1",
+						"type": "DatasetReference"
+					},
+					"firstRowOnly": true
+				}
 			}
 		],
 		"parameters": {
 			"adf_run_id": {
 				"type": "string",
 				"defaultValue": "d21c1e45-49f3-4594-9cb3-444883dbb342"
+			}
+		},
+		"variables": {
+			"body header": {
+				"type": "String"
+			},
+			"email_subjcet": {
+				"type": "String"
 			}
 		},
 		"annotations": []
