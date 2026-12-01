@@ -1080,6 +1080,7 @@
 				"activities": [
 					{
 						"name": "Test_copy_data",
+						"description": "This is a change in descprition",
 						"type": "Copy",
 						"dependsOn": [],
 						"policy": {
