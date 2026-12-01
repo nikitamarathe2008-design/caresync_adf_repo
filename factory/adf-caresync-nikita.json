@@ -1,0 +1,12 @@
+{
+	"name": "adf-caresync-nikita",
+	"properties": {
+		"globalParameters": {
+			"email_receipient": {
+				"type": "string",
+				"value": "nikitamarathe2008@gmail.com"
+			}
+		}
+	},
+	"location": "centralindia"
+}
