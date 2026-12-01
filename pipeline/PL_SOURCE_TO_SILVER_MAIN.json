@@ -147,6 +147,23 @@
 								],
 								"scriptBlockExecutionTimeout": "02:00:00"
 							}
+						},
+						{
+							"name": "Update pipeline is failed",
+							"type": "Fail",
+							"dependsOn": [
+								{
+									"activity": "Ingest From Source to Silver",
+									"dependencyConditions": [
+										"Failed"
+									]
+								}
+							],
+							"userProperties": [],
+							"typeProperties": {
+								"message": "Inner pipeline failed(Source to Silver Main)",
+								"errorCode": "500"
+							}
 						}
 					]
 				}
