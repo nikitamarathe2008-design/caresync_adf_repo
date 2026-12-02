@@ -1,1 +1,14 @@
-{}
+{
+	"email_receipient": {
+		"type": "string",
+		"value": "nikitamarathe2008@gmail.com"
+	},
+	"env": {
+		"type": "string",
+		"value": "DEV"
+	},
+	"logic_app_url": {
+		"type": "string",
+		"value": "https://prod-25.centralindia.logic.azure.com:443/workflows/62a9064056564d9db80877330e58e9d5/triggers/When_an_HTTP_request_is_received/paths/invoke?api-version=2016-10-01&sp=%2Ftriggers%2FWhen_an_HTTP_request_is_received%2Frun&sv=1.0&sig=vpS5PhkrGHm8JSDZOPqfgv_cpMg2b1enjvDORYnrIPk"
+	}
+}
